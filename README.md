@@ -11,3 +11,13 @@
 [운영 편집기](https://33modeling.pages.dev/cutline-studio/) · [분석 근거](evidence/REPORT.md)
 
 렌더러는 @ffmpeg/core 0.12.10의 단일 스레드 배포본입니다. 브라우저가 core.part0–2를 순서대로 연결합니다. [배포 원본](https://www.npmjs.com/package/@ffmpeg/core/v/0.12.10) · [빌드 소스](https://github.com/ffmpegwasm/ffmpeg.wasm) · [라이선스](web/vendor/COPYING)
+
+## 작업 뒤 확인
+
+로컬 소스는 `web/` 전체입니다. 브라우저가 인코딩 워커와 렌더러 파일을 읽을 수 있도록 저장소 루트에서 HTTP로 확인합니다.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+`http://127.0.0.1:8000/`에서 서로 다른 영상 두 개를 가져와 하나를 분할합니다. 조각 순서를 바꾼 뒤 **MP4 내보내기**를 눌러 출력 파일에서 연결 순서와 소리를 확인합니다.
